@@ -20,11 +20,13 @@ const FILTER_IDS: Filter[] = ["all", "graphic", "motion", "video", "frontend"];
 
 function ThumbMedia({
   project,
+  categoryLabel,
   zoomable = false,
   onZoom,
   emptyNote,
 }: {
   project: Project;
+  categoryLabel: string;
   zoomable?: boolean;
   onZoom?: () => void;
   emptyNote: string;
@@ -32,7 +34,7 @@ function ThumbMedia({
   if (project.thumb === null) {
     return (
       <div className="project-thumb-empty">
-        <span>{project.categoryLabel}</span>
+        <span>{categoryLabel}</span>
         <strong>{project.title}</strong>
         <em>{emptyNote}</em>
       </div>
@@ -47,6 +49,7 @@ function ThumbMedia({
         loop
         autoPlay
         playsInline
+        preload="metadata"
       />
     );
   }
