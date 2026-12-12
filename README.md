@@ -1,40 +1,53 @@
-<<<<<<< HEAD
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PortfolioV2
 
-## Getting Started
+My portfolio as a frontend developer, graphic designer and motion designer. The home page has a small sky you can play with: drag or click the sun to switch between day and night.
 
-First, run the development server:
+![Home page: a blue sky with a sun, clouds and a hot-air balloon behind the words "Visuals with a pulse"](docs/preview.jpg)
+
+## What's inside
+
+- **Day and night themes.** The sun is the theme switch. It also works from the keyboard, and your choice is remembered.
+- **Indonesian and English.** Every page can be read in both languages.
+- **Project gallery.** Graphic design, motion, video and frontend work, with a detail view for each project.
+- **Contact form.** It checks your input, then prepares the message in WhatsApp for you to send.
+
+## Built with
+
+- [Next.js](https://nextjs.org) 16 (App Router) and React 19
+- TypeScript
+- Tailwind CSS 4
+- [Embla Carousel](https://www.embla-carousel.com)
+
+## Run it locally
+
+You need Node.js 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm start` | Serve the production build |
+| `npm run lint` | Check the code with ESLint |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+app/          Pages: home, about, portfolio, contact
+components/   Shared UI, including the draggable sun (SkySun.tsx)
+hooks/        Theme and scroll-reveal hooks
+lib/          Project data (projects.ts) and translations (i18n.tsx)
+public/       Images and video
+```
 
-To learn more about Next.js, take a look at the following resources:
+To add a project, add an entry to `PROJECTS` in `lib/projects.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Author
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-=======
-# PortfolioV2
->>>>>>> 1cea6b5b469f185dfb4ec4196a09c9f2d3128380
+Ahmad Dzaky, [@DzaKidz](https://github.com/DzaKidz)
