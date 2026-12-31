@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useTheme } from "@/hooks/useTheme";
 import { useLanguage } from "@/lib/i18n";
-import SceneDivider from "./SceneDivider";
 
 export default function Footer() {
   const { theme, toggleTheme, setTheme } = useTheme();
@@ -11,8 +10,7 @@ export default function Footer() {
 
   return (
     <>
-    <SceneDivider variant="hills" fill="var(--clr-surface-2)" />
-    <footer className="footer" role="contentinfo">
+    <footer className="footer pixel-boundary" role="contentinfo">
       <div className="container">
         <div className="footer-inner">
           <div className="footer-brand">

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Mazseh from "@/components/Mazseh";
+import Image from "next/image";
+import styles from "@/components/ProjectStory.module.css";
 import { useLanguage } from "@/lib/i18n";
 
 export default function MazsehCase() {
@@ -9,15 +10,24 @@ export default function MazsehCase() {
   const english = lang === "en";
 
   return (
-    <main className="container" style={{ paddingBlock: "7rem" }}>
+    <main className={styles.page}>
       <Link href="/portfolio">← {english ? "All projects" : "Semua karya"}</Link>
-      <Mazseh english={english} detail />
-      <article style={{ maxWidth: "64ch", margin: "0 auto", lineHeight: 1.8 }}>
-        <h2 className="text-3xl font-bold mb-3">{english ? "My frontend role" : "Peran saya di frontend"}</h2>
+      <header className={styles.heading}>
+        <p>{english ? "Frontend · Team project" : "Frontend · Proyek tim"}</p>
+        <h1>Mazseh</h1>
+        <p className={styles.lead}>{english ? "A car rental website, from choosing a vehicle to checking dates." : "Website rental mobil, dari memilih kendaraan sampai mengecek tanggal sewa."}</p>
+        <a className={styles.back} href="https://mazseh.web.id/">{english ? "Visit website" : "Buka website"} ↗</a>
+      </header>
+      <div className="case-web-preview">
+        <Image src="/images/mazseh-live.webp" width={1440} height={900} sizes="90vw" alt="Mazseh desktop" />
+        <Image className="case-phone" src="/images/mazseh-mobile.jpg" width={390} height={844} sizes="(max-width:760px) 100px, 180px" alt="Mazseh mobile" />
+      </div>
+      <article className="case-reading">
+        <h2 className="text-3xl font-bold mb-3">{english ? "About this project" : "Tentang karya ini"}</h2>
         <p>{english
           ? "I worked on the interface with the Mazseh team. The homepage pairs a vehicle photo with a direct path to the catalogue. A visitor can go straight from seeing a Fortuner to checking rental options."
           : "Saya mengerjakan antarmuka bersama tim Mazseh. Di beranda, foto mobil berdampingan dengan tombol menuju katalog. Pengunjung yang tertarik pada Fortuner bisa langsung menelusuri pilihan sewa."}</p>
-        <h2 className="text-3xl font-bold mt-8 mb-3">{english ? "What if two bookings overlap?" : "Bagaimana kalau jadwal sewa bentrok?"}</h2>
+        <h2 className="text-3xl font-bold mt-8 mb-3">Overview</h2>
         <p>{english
           ? "A customer books a car online for the weekend. A second customer walks in asking for the same vehicle on Saturday. Both channels need the same availability data."
           : "Seorang pelanggan memesan mobil lewat web untuk akhir pekan. Lalu pelanggan lain datang ke kasir dan meminta unit yang sama untuk hari Sabtu. Kedua jalur pemesanan perlu mengacu pada jadwal yang sama."}</p>

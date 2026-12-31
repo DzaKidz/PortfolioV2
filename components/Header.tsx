@@ -108,7 +108,8 @@ export default function Header() {
         value={lang}
         onValueChange={(l) => setLang(l)}
         size="sm"
-        surface="liquid"
+        surface="frosted"
+        highlightClassName="language-highlight"
         options={[
           { value: "id", label: "ID", "aria-label": "Bahasa Indonesia" },
           { value: "en", label: "EN", "aria-label": "English" },

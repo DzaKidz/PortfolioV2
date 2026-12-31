@@ -1,211 +1,72 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { PROJECTS } from "@/lib/projects";
 import { useState } from "react";
 import { useLanguage } from "@/lib/i18n";
 import styles from "./SelectedWork.module.css";
 
-type WorkVisual = "mazseh" | "poster" | "bumper";
-
-interface WorkItem {
-  key: string;
-  title: string;
-  href: string;
-  visual: WorkVisual;
-  kind: { id: string; en: string };
-  desc: { id: string; en: string };
-  cta: { id: string; en: string };
-}
-
-const ITEMS: WorkItem[] = [
-  {
-    key: "mazseh",
-    title: "Mazseh",
-    href: "/portfolio/mazseh",
-    visual: "mazseh",
-    kind: { id: "Frontend web · Proyek tim", en: "Frontend web · Team project" },
-    desc: {
-      id: "Aplikasi rental mobil untuk mencari kendaraan sesuai tanggal sewa dan mencatat pesanan yang masuk lewat kasir.",
-      en: "A car rental platform where customers can find a car for their dates and cashiers can manage walk-in bookings.",
-    },
-    cta: { id: "Baca studi kasus", en: "Read the case study" },
-  },
-  {
-    key: "poster-mental-health",
-    title: "Poster Mental Health",
-    href: "/portfolio#project-1",
-    visual: "poster",
-    kind: { id: "Desain grafis · Kampanye", en: "Graphic design · Campaign" },
-    desc: {
-      id: "Poster kampanye kesehatan mental dengan hierarki tipografi dan komposisi yang terbaca dari jauh.",
-      en: "A mental-health campaign poster built on type hierarchy and a composition that reads from a distance.",
-    },
-    cta: { id: "Lihat karya", en: "View project" },
-  },
-  {
-    key: "bumper-incerfest",
-    title: "Bumper Incerfest",
-    href: "/portfolio#project-2",
-    visual: "bumper",
-    kind: { id: "Motion design · Bumper acara", en: "Motion design · Event bumper" },
-    desc: {
-      id: "Bumper acara Incerfest: animasi 2D dan 3D yang disinkronkan ke audio.",
-      en: "An Incerfest event bumper: 2D and 3D animation synced to the soundtrack.",
-    },
-    cta: { id: "Lihat karya", en: "View project" },
-  },
-];
-
-function MazsehArt({ en }: { en: boolean }) {
-  return (
-    <div className={`${styles.artwork} ${styles.mazsehArt}`} aria-hidden="true">
-      <div className={styles.browserShot}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/mazseh.png" alt="" />
-      </div>
-      <div className={styles.phone}>
-        <div className={styles.phoneNav}>
-          <span className={styles.phoneMark}>M</span>
-          <span className={styles.phoneBrand}>MAZSEH</span>
-        </div>
-        <p className={styles.phoneTitle}>
-          {en ? "Your destination." : "Tujuan Anda."}
-          <br />
-          {en ? "Our cars." : "Mobilnya,"} <em>MAZSEH.</em>
-        </p>
-        <div className={styles.phoneCar} />
-        <span className={styles.phoneBtn}>{en ? "Find a car" : "Temukan mobil"} →</span>
-      </div>
-    </div>
-  );
-}
-
-function PosterArt() {
-  return (
-    <div className={`${styles.artwork} ${styles.posterArt}`} aria-hidden="true">
-      <div className={styles.posterPanel}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className={styles.posterMain}
-          src="/images/Poster Mental Health-960.jpg"
-          alt=""
-        />
-        <div className={styles.posterCopy}>
-          <span className={styles.posterKicker}>Kampanye · 2026</span>
-          <strong>P.U.L.I.H</strong>
-          <p>Pahami, Utamakan, Lalui, Izinkan, Hadir.</p>
-        </div>
-        <div className={styles.posterDetail}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/Poster Mental Health-960.jpg" alt="" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function BumperArt() {
-  return (
-    <div className={`${styles.artwork} ${styles.bumperArt}`} aria-hidden="true">
-      <video
-        className={styles.bumperMain}
-        src="/images/Bumper Incerfest-720.webm"
-        poster="/images/bumper-still.jpg"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-      />
-      <div className={styles.bumperCard}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/bumper-still.jpg" alt="" />
-      </div>
-    </div>
-  );
-}
+const destinations = ["https://mazseh.web.id/", "/portfolio/1", "/portfolio/2"];
 
 export default function SelectedWork() {
   const { t, lang } = useLanguage();
-  const isEn = lang === "en";
-  const [active, setActive] = useState(0);
-  const total = String(ITEMS.length).padStart(2, "0");
+  const english = lang === "en";
+  const [selected, setSelected] = useState(0);
+  const project = PROJECTS[selected - 1];
+  const titles = ["Mazseh", PROJECTS[0].title, PROJECTS[1].title.split(" - ").at(-1)];
+  const href = destinations[selected];
 
   return (
-    <section className={styles.works} id="selected-work" aria-labelledby="work-heading">
-      <div className={styles.inner}>
-        <div className={styles.top}>
-          <h2 id="work-heading" className={styles.heading}>
-            {t.home.workA} <em>{t.home.workB}.</em>
-          </h2>
-          <p className={styles.topNote}>{t.home.workNote}</p>
+    <section className={`${styles.works} pixel-boundary`} id="selected-work" aria-labelledby="work-heading">
+      <div className="container">
+        <div className={styles.heading}>
+          <h2 id="work-heading">{t.home.workA} <em>{t.home.workB}.</em></h2>
+          <p>{english
+            ? "Three projects I worked on. Choose a title to preview it, then open the project for a closer look."
+            : "Pilih judul untuk melihat pratinjau. Klik gambarnya untuk membuka website, melihat poster, atau menonton video."}</p>
         </div>
-
-        <div className={styles.rack}>
-          <div className={styles.leftCol}>
-            <nav className={styles.list} aria-label={isEn ? "Selected projects" : "Karya pilihan"}>
-              {ITEMS.map((item, index) => {
-                const isActive = index === active;
-                return (
-                  <Link
-                    key={item.key}
-                    href={item.href}
-                    className={`${styles.item} ${isActive ? styles.itemActive : ""}`}
-                    aria-current={isActive ? "true" : undefined}
-                    onMouseEnter={() => setActive(index)}
-                    onFocus={() => setActive(index)}
-                  >
-                    <span className={styles.itemTitle}>{item.title}</span>
-                  </Link>
-                );
-              })}
-            </nav>
-            <Link href="/portfolio" className={styles.allLink} prefetch>
-              {isEn ? "All projects" : "Semua karya"} <span aria-hidden="true">↗</span>
+        <div className={styles.track}>
+        <div className={styles.spread}>
+          <div className={styles.menu}>
+            <div role="group" aria-labelledby="work-heading">
+              {titles.map((title, index) => (
+                <button key={title} type="button" aria-pressed={selected === index}
+                  aria-controls="work-preview" onClick={() => setSelected(index)}
+                  onMouseEnter={() => setSelected(index)}>{title}</button>
+              ))}
+            </div>
+            <Link href="/portfolio" prefetch>{english ? "All projects" : "Semua karya"} ↗</Link>
+          </div>
+          <div key={selected} id="work-preview" className={styles.panel}>
+            <Link className={styles.stage} data-web={selected === 0 ? "" : undefined} href={href} aria-label={titles[selected]}>
+              {selected === 0 && (
+                <>
+                <Image src="/images/mazseh-live.webp" width={1440} height={900} sizes="(max-width: 760px) 94vw, 710px" alt="" />
+                  <Image className={styles.phone} src="/images/mazseh-mobile.jpg" width={390} height={844} sizes="(max-width: 760px) 100px, 140px" alt={english ? "Mazseh mobile preview" : "Pratinjau Mazseh di HP"} />
+                </>
+              )}
+              {selected === 1 && project.thumb && (
+                <Image className={styles.print} src={project.thumb} width={960} height={1200}
+                  sizes="(max-width: 760px) 78vw, 380px" alt="" />
+              )}
+              {selected === 2 && project.thumb && (
+                <video src={project.thumb} poster="/images/bumper-still.jpg" muted playsInline autoPlay loop aria-hidden="true" />
+              )}
             </Link>
+            <div className={styles.meta}>
+              <small>{project ? (english ? project.categoryLabelEn : project.categoryLabel) : (english ? "Frontend Web · Team project" : "Frontend Web · Proyek tim")}</small>
+              <small>0{selected + 1} / 03</small>
+            </div>
+            <h3>{titles[selected]}</h3>
+            <p>{project ? (english ? project.descEn : project.desc) : (english
+              ? "A car rental website where visitors can browse cars and check available rental dates."
+              : "Website rental mobil untuk melihat pilihan kendaraan dan mengecek ketersediaan sesuai tanggal sewa.")}</p>
+            <Link href={href}>{selected === 0
+              ? (english ? "Visit website" : "Buka website")
+              : (english ? "View project" : "Lihat detail karya")} ↗</Link>
           </div>
-
-          <div className={styles.stage}>
-            {ITEMS.map((item, index) => {
-              const isActive = index === active;
-              return (
-                <article
-                  key={item.key}
-                  className={`${styles.slide} ${isActive ? styles.slideActive : ""}`}
-                >
-                  <Link
-                    href={item.href}
-                    className={styles.previewLink}
-                    aria-label={`${item.title} — ${isEn ? item.kind.en : item.kind.id}`}
-                  >
-                    {item.visual === "mazseh" && <MazsehArt en={isEn} />}
-                    {item.visual === "poster" && <PosterArt />}
-                    {item.visual === "bumper" && <BumperArt />}
-                  </Link>
-
-                  <div className={styles.caption}>
-                    <div className={styles.captionTop}>
-                      <span className={styles.captionKicker}>
-                        {isEn ? item.kind.en : item.kind.id}
-                      </span>
-                      <span className={styles.captionCount}>
-                        {String(index + 1).padStart(2, "0")} / {total}
-                      </span>
-                    </div>
-                    <h3 className={styles.captionTitle}>{item.title}</h3>
-                    <p className={styles.captionText}>{isEn ? item.desc.en : item.desc.id}</p>
-                    <Link href={item.href} className={styles.captionLink}>
-                      {isEn ? item.cta.en : item.cta.id} <span aria-hidden="true">↗</span>
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          <Link href="/portfolio" className={`${styles.allLink} ${styles.allLinkMobile}`} prefetch>
-            {isEn ? "All projects" : "Semua karya"} <span aria-hidden="true">↗</span>
-          </Link>
+        </div>
         </div>
       </div>
     </section>

@@ -74,7 +74,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.band} aria-labelledby="about-teaser">
+      <section className={`${styles.band} pixel-boundary`} aria-labelledby="about-teaser">
         <div className="container">
           <div className={styles.bandGrid}>
             <div>
@@ -108,7 +108,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.block} aria-labelledby="cta-heading">
+      <section className={`${styles.block} pixel-boundary`} aria-labelledby="cta-heading">
         <div className="container">
           <div className={styles.ctaPanel}>
             <h2 className={styles.ctaTitle} id="cta-heading">

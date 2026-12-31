@@ -5,7 +5,7 @@ import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useReveal } from "@/hooks/useReveal";
 import { useLanguage } from "@/lib/i18n";
-import PageHero from "@/components/PageHero";
+import styles from "./contact.module.css";
 
 interface Errors {
   name?: string;
@@ -19,7 +19,7 @@ const WA_NUMBER = "6285643155260";
 const MAIL = "ahmaddzakyms@gmail.com";
 
 export default function ContactPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   useReveal();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -79,19 +79,12 @@ export default function ContactPage() {
   };
 
   return (
-    <main>
-      <PageHero
-        kicker={t.contact.kicker}
-        labelledBy="contact-page-title"
-        art="plane"
-        title={
-          <>
-            {t.contact.titleA}{" "}
-            <span className="gradient-text">{t.contact.titleB}</span>
-          </>
-        }
-        desc={t.contact.desc}
-      />
+    <main className={styles.page}>
+      <header className={styles.heading}>
+        <p>{lang === "en" ? "Let’s make something together" : "Mulai dari cerita proyekmu"}</p>
+        <h1>{t.contact.titleA} <em>{t.contact.titleB}</em></h1>
+        <p>{t.contact.desc}</p>
+      </header>
 
       <section
         className="section section-flush"
@@ -100,7 +93,7 @@ export default function ContactPage() {
         <div className="container">
           <div className="contact-grid">
             <div className="contact-info reveal">
-              <h2 className="section-headTitle mb-4">{t.contact.infoTitle}</h2>
+              <h2 className="section-headTitle mb-4">{lang === "en" ? "Pick a way to say hello." : "Pilih cara menghubungi saya."}</h2>
               <p>
                 {t.contact.infoTextA}
                 <strong className="text-ink">{t.contact.infoTextB}</strong>

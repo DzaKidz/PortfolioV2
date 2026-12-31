@@ -13,13 +13,13 @@ export default function Mazseh({ english, detail = false }: { english: boolean; 
         <p>{english
           ? "A car rental platform where customers can find a car for their dates and cashiers can manage walk-in bookings."
           : "Aplikasi rental mobil untuk mencari kendaraan sesuai tanggal sewa dan mencatat pesanan yang masuk lewat kasir."}</p>
-        <Link className="btn btn-primary" href={detail ? "/contact" : "/portfolio/mazseh"}>
+        <Link className="btn btn-primary" href={detail ? "/contact" : "https://mazseh.web.id/"}>
           {detail ? (english ? "Get in touch" : "Hubungi saya") : (english ? "Read case study" : "Lihat studi kasus")}
           <span aria-hidden="true">↗</span>
         </Link>
       </div>
       <figure>
-        <Image src="/images/mazseh.png" width={1280} height={710} alt={english ? "Mazseh homepage featuring a Toyota Fortuner" : "Beranda Mazseh dengan pilihan Toyota Fortuner"} />
+        <Image src="/images/mazseh-live.webp" width={1440} height={900} alt={english ? "Mazseh car rental homepage" : "Beranda rental mobil Mazseh"} />
         <figcaption>{english ? "Homepage preview" : "Pratinjau beranda"} · Laravel / Blade</figcaption>
       </figure>
     </section>
