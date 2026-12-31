@@ -1,12 +1,17 @@
 "use client";
 
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import DraggablePills from "./DraggablePills";
+import { startTransition, useEffect, useOptimistic, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [destination, markDestination] = useOptimistic(pathname);
   const { lang, setLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -40,27 +45,75 @@ export default function Header() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  // The collapsed menu has no visible links for Next to prefetch on small screens.
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 768px)").matches) {
+      for (const href of ["/", "/portfolio", "/about", "/contact"]) {
+        if (href !== pathname) router.prefetch(href);
+      }
+    }
+  }, [router, pathname]);
+
+  function navigate(href: string) {
+    setOpen(false);
+    startTransition(() => {
+      markDestination(href);
+      router.push(href);
+    });
+  }
+
+  const selected = LINKS.findIndex(({ href }) =>
+    href === "/" ? destination === href : destination.startsWith(href)
+  );
+
+  function menuLinks(mobile: boolean) {
+    return (
+      <DraggablePills
+        className={mobile ? "mobile-pills" : "nav-links"}
+        label={t.nav.mainLabel}
+        selected={selected}
+        vertical={mobile}
+        onSelect={(index) => {
+          if (index !== selected) navigate(LINKS[index].href);
+          else if (mobile) setOpen(false);
+        }}
+      >
+        {LINKS.map(({ href, label }, index) => (
+          <Link
+            key={href}
+            href={href}
+            role="tab"
+            className="nav-link"
+            aria-selected={selected === index}
+            aria-current={selected === index ? "page" : undefined}
+            draggable={false}
+            prefetch
+            onNavigate={(event) => {
+              event.preventDefault();
+              navigate(href);
+            }}
+          >
+            {selected === index && <span data-glass-highlight="" aria-hidden="true" />}
+            <span>{label}</span>
+          </Link>
+        ))}
+      </DraggablePills>
+    );
+  }
 
   const langSwitch = (id: string) => (
-    <div
-      className="lang-switch"
-      role="group"
-      aria-label={t.nav.langLabel}
-      id={id}
-    >
-      {(["id", "en"] as const).map((l) => (
-        <button
-          key={l}
-          type="button"
-          className={`lang-opt${lang === l ? " active" : ""}`}
-          aria-pressed={lang === l}
-          onClick={() => setLang(l)}
-        >
-          {l.toUpperCase()}
-        </button>
-      ))}
+    <div className="language-control" id={id}>
+      <GlassTabs<"id" | "en">
+        aria-label={t.nav.langLabel}
+        value={lang}
+        onValueChange={(l) => setLang(l)}
+        size="sm"
+        surface="liquid"
+        options={[
+          { value: "id", label: "ID", "aria-label": "Bahasa Indonesia" },
+          { value: "en", label: "EN", "aria-label": "English" },
+        ]}
+      />
     </div>
   );
 
@@ -68,28 +121,19 @@ export default function Header() {
     <>
       <header id="navbar" className={`navbar${scrolled ? " scrolled" : ""}`}>
         <nav className="nav-inner" aria-label={t.nav.mainLabel}>
-          <Link href="/" className="nav-logo">
+          <Link href="/" className="nav-logo" prefetch onNavigate={() => setOpen(false)}>
             <span>Ahmad Dzaky</span>
           </Link>
 
-          <ul className="nav-links" role="list">
-            {LINKS.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className={`nav-link${isActive(l.href) ? " active" : ""}`}
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {menuLinks(false)}
 
           <div className="nav-actions">
             {langSwitch("lang-switch-desktop")}
-            <Link href="/contact" className="nav-cta">
-              {t.nav.hire}
-            </Link>
+            <GlassButton asChild material="tinted" pull={false}>
+              <Link href="/contact" className="nav-cta" prefetch>
+                {t.nav.hire}
+              </Link>
+            </GlassButton>
           </div>
 
           <button
@@ -111,16 +155,7 @@ export default function Header() {
         className={`nav-mobile${open ? " open" : ""}`}
         aria-hidden={!open}
       >
-        {LINKS.map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            className={`nav-link${isActive(l.href) ? " active" : ""}`}
-            onClick={() => setOpen(false)}
-          >
-            {l.label}
-          </Link>
-        ))}
+        {open && menuLinks(true)}
         <div
           style={{
             display: "flex",
@@ -132,6 +167,7 @@ export default function Header() {
           {langSwitch("lang-switch-mobile")}
           <Link
             href="/contact"
+            prefetch
             className="btn btn-primary mt-4"
             style={{ justifyContent: "center", flex: 1 }}
             onClick={() => setOpen(false)}

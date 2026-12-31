@@ -1,5 +1,7 @@
 "use client";
 
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useReveal } from "@/hooks/useReveal";
 import { useLanguage } from "@/lib/i18n";
@@ -349,7 +351,7 @@ export default function ContactPage() {
                         </span>
                       </div>
 
-                      <button
+                      <GlassButton material="tinted" pull={false}
                         type="submit"
                         id="send-btn"
                         className="btn btn-primary form-submit"
@@ -366,7 +368,7 @@ export default function ContactPage() {
                           <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" />
                         </svg>
                         {t.contact.send}
-                      </button>
+                      </GlassButton>
                     </form>
                   </>
                 ) : (

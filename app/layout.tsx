@@ -3,7 +3,6 @@ import { DM_Serif_Display, JetBrains_Mono, Space_Grotesk } from "next/font/googl
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Atmosphere from "@/components/Atmosphere";
 import { LanguageProvider } from "@/lib/i18n";
 
 // DESIGN.md [detected] type tokens - self-hosted via next/font, no
@@ -30,9 +29,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ahmad Dzaky | Visual Creator & Frontend",
+  title: "Ahmad Dzaky | Web Developer, Graphic & Motion Designer",
   description:
-    "Ahmad Dzaky: graphic designer, motion designer, video editor and frontend developer. Portofolio karya visual kreatif dan antarmuka web modern.",
+    "Ahmad Dzaky: frontend web developer, graphic designer and motion designer. Portofolio karya visual kreatif dan antarmuka web modern.",
   keywords: [
     "Ahmad Dzaky",
     "portfolio",
@@ -44,9 +43,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Ahmad Dzaky" }],
   openGraph: {
-    title: "Ahmad Dzaky | Visual Creator & Frontend",
+    title: "Ahmad Dzaky | Web Developer, Graphic & Motion Designer",
     description:
-      "Portofolio profesional Ahmad Dzaky: Graphic Design, Motion Graphics, Video Editing & Frontend Web.",
+      "Portofolio profesional Ahmad Dzaky: Frontend Web, Mazseh, Graphic Design & Motion Graphics.",
     type: "website",
   },
 };
@@ -63,6 +62,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${sans.variable} ${serif.variable} ${mono.variable}`}
     >
@@ -78,7 +78,6 @@ export default function RootLayout({
           <Header />
           {children}
           <Footer />
-          <Atmosphere />
         </LanguageProvider>
       </body>
     </html>

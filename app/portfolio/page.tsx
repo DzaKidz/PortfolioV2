@@ -1,5 +1,8 @@
 "use client";
 
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
+
+import Mazseh from "@/components/Mazseh";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -60,6 +63,14 @@ function ThumbMedia({
       alt={project.title}
       loading="lazy"
       onClick={zoomable ? onZoom : undefined}
+      role={zoomable ? "button" : undefined}
+      tabIndex={zoomable ? 0 : undefined}
+      onKeyDown={zoomable ? (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onZoom?.();
+        }
+      } : undefined}
       onError={(e) => {
         e.currentTarget.style.background =
           "linear-gradient(135deg,#EEE8D2,#F4CD44)";
@@ -71,6 +82,13 @@ function ThumbMedia({
 export default function PortfolioPage() {
   const { t, lang } = useLanguage();
   const isEn = lang === "en";
+  const shortLabels = {
+    all: isEn ? "All" : "Semua",
+    graphic: isEn ? "Design" : "Desain",
+    motion: "Motion",
+    video: "Video",
+    frontend: "Web",
+  };
   const [filter, setFilter] = useState<Filter>("all");
   const [active, setActive] = useState<Project | null>(null);
   const [lightbox, setLightbox] = useState<Project | null>(null);
@@ -86,11 +104,24 @@ export default function PortfolioPage() {
     setActive(project);
   }, []);
 
+  useEffect(() => {
+    const showLinkedProject = () => {
+      const project = PROJECTS.find((p) => window.location.hash === `#project-${p.id}`);
+      if (project) openProject(project);
+    };
+    showLinkedProject();
+    window.addEventListener("hashchange", showLinkedProject);
+    return () => window.removeEventListener("hashchange", showLinkedProject);
+  }, [openProject]);
+
   const closeProject = useCallback(() => {
+    if (window.location.hash === `#project-${active?.id}`) {
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    }
     setActive(null);
     openerRef.current?.focus();
     openerRef.current = null;
-  }, []);
+  }, [active]);
 
   const openLightbox = useCallback(
     (project: Project, slideIndex?: number) => {
@@ -196,39 +227,47 @@ export default function PortfolioPage() {
         aria-label={t.portfolio.filterLabel}
       >
         <div className="container">
-          <div
-            className="filter-bar reveal"
-            role="group"
+          <GlassTabs<Filter>
             aria-label={t.portfolio.filterLabel}
-          >
-            {FILTER_IDS.map((id, i) => (
-              <button
-                key={id}
-                className={`filter-btn${filter === id ? " active" : ""}`}
-                data-filter={id}
-                onClick={() => setFilter(id)}
-              >
-                {t.portfolio.filters[i]}
-              </button>
-            ))}
-          </div>
+            value={filter}
+            onValueChange={setFilter}
+            size="lg"
+            surface="liquid"
+            className="filter-bar"
+            highlightClassName="selected-glass"
+            options={FILTER_IDS.map((id, i) => ({
+              value: id,
+              "aria-label": t.portfolio.filters[i],
+              label: (
+                <>
+                  <span className="filter-full">{t.portfolio.filters[i]}</span>
+                  <span className="filter-short">{shortLabels[id]}</span>
+                </>
+              ),
+            }))}
+          />
 
+          <p className="sr-only" role="status">
+            {t.portfolio.filters[FILTER_IDS.indexOf(filter)]}
+            {" · "}
+            {filtered.length + Number(filter === "all" || filter === "frontend")}
+            {isEn ? " projects" : " karya"}
+          </p>
+          {(filter === "all" || filter === "frontend") && <Mazseh english={isEn} />}
           <div
             className="portfolio-grid"
             id="portfolio-grid"
-            aria-live="polite"
             aria-label={t.portfolio.gridLabel}
           >
-            {filtered.map((p, idx) => (
+            {filtered.map((p) => (
               <div
                 key={p.id}
-                className="portfolio-item reveal visible"
-                style={{ transitionDelay: `${(idx % 3) * 0.08}s` }}
+                className="portfolio-item"
                 data-category={p.category}
               >
                 <article className="project-card">
                   <div className="project-thumb">
-                    <ThumbMedia project={p} emptyNote={emptyNote} />
+                    <ThumbMedia project={p} categoryLabel={isEn ? p.categoryLabelEn : p.categoryLabel} emptyNote={emptyNote} />
                     <div className="project-thumb-overlay">
                       <button
                         className="btn btn-primary btn-sm open-modal"
@@ -355,6 +394,7 @@ export default function PortfolioPage() {
                 ) : (
                   <ThumbMedia
                     project={active}
+                    categoryLabel={isEn ? active.categoryLabelEn : active.categoryLabel}
                     zoomable
                     emptyNote={emptyNote}
                     onZoom={() =>

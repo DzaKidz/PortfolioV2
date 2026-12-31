@@ -1,0 +1,30 @@
+.feature {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  padding-block: clamp(40px, 6vw, 88px);
+}
+.feature h1, .feature h2 {
+  font: 400 clamp(3rem, 7vw, 6rem)/1 var(--font-serif);
+  margin: 12px 0 20px;
+}
+.feature p {
+  max-width: 42ch;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+.feature .role, .feature figcaption {
+  color: var(--clr-text-muted);
+  font: 0.84rem/1.5 var(--font-mono);
+  margin: 10px 0 0;
+}
+.feature img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--clr-border);
+}
+@media (max-width: 760px) {
+  .feature { grid-template-columns: minmax(0, 1fr); }
+}

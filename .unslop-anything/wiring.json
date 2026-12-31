@@ -1,0 +1,838 @@
+{
+  "version": 1,
+  "targets": [
+    "app",
+    "components",
+    "lib"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "app/about/page.tsx",
+      "file": "app/about/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/contact",
+      "line": 86,
+      "file": "app/about/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "mailto:ahmaddzakyms@gmail.com?subject=Permintaan%20CV",
+      "line": 102,
+      "file": "app/about/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError e.currentTarget.style.background",
+      "line": 67,
+      "file": "app/about/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/contact/page.tsx",
+      "file": "app/contact/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://wa.me/6285643155260",
+      "line": 110,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "mailto:ahmaddzakyms@gmail.com",
+      "line": 132,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/DzaKidz",
+      "line": 156,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://linkedin.com/in/ahmadzaky",
+      "line": 173,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://dribbble.com/ahmadzaky",
+      "line": 190,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://instagram.com/dzakyms_",
+      "line": 207,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "field",
+      "value": "name",
+      "line": 243,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "field",
+      "value": "email",
+      "line": 272,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "field",
+      "value": "subject",
+      "line": 301,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "field",
+      "value": "message",
+      "line": 329,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSubmit",
+      "line": 237,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setName",
+      "line": 254,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setEmail",
+      "line": 283,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSubject",
+      "line": 311,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setMessage",
+      "line": 338,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSent",
+      "line": 403,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "btn-whatsapp",
+      "line": 112,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "btn-email",
+      "line": 134,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "social-github",
+      "line": 160,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "social-linkedin",
+      "line": 177,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "social-dribbble",
+      "line": 194,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "social-instagram",
+      "line": 211,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "contact-form",
+      "line": 234,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "name",
+      "line": 245,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "name-error",
+      "line": 261,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "email",
+      "line": 274,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "email-error",
+      "line": 290,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "subject",
+      "line": 303,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "subject-error",
+      "line": 318,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "message",
+      "line": 330,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "message-error",
+      "line": 345,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "send-btn",
+      "line": 354,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "form-success",
+      "line": 375,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "faq-heading",
+      "line": 421,
+      "file": "app/contact/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/globals.css",
+      "file": "app/globals.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/home.module.css",
+      "file": "app/home.module.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/layout.tsx",
+      "file": "app/layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/favicon.ico",
+      "line": 73,
+      "file": "app/layout.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/page.tsx",
+      "file": "app/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/portfolio/mazseh",
+      "line": 143,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/contact",
+      "line": 160,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/about",
+      "line": 185,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/portfolio",
+      "line": 287,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/about",
+      "line": 381,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/contact",
+      "line": 411,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/portfolio",
+      "line": 414,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "selected-work",
+      "line": 235,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "work-heading",
+      "line": 240,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "practice-heading",
+      "line": 300,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "playground-heading",
+      "line": 332,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "about-teaser",
+      "line": 374,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "cta-heading",
+      "line": 404,
+      "file": "app/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/portfolio/mazseh/page.tsx",
+      "file": "app/portfolio/mazseh/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/portfolio",
+      "line": 13,
+      "file": "app/portfolio/mazseh/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/contact",
+      "line": 31,
+      "file": "app/portfolio/mazseh/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/portfolio/page.tsx",
+      "file": "app/portfolio/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/contact",
+      "line": 316,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick zoomable",
+      "line": 63,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError e.currentTarget.style.background",
+      "line": 64,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setFilter",
+      "line": 210,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick openProject",
+      "line": 237,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick openProject",
+      "line": 279,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick if",
+      "line": 334,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick closeProject",
+      "line": 345,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onImageClick openLightbox",
+      "line": 353,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onZoom active.thumb",
+      "line": 363,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick openLightbox",
+      "line": 376,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick closeProject",
+      "line": 456,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick if",
+      "line": 475,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick closeLightbox",
+      "line": 493,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "portfolio-grid",
+      "line": 220,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "collab-heading",
+      "line": 311,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "cta-kolaborasi",
+      "line": 318,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "modal-overlay",
+      "line": 328,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "modal",
+      "line": 338,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "modal-title",
+      "line": 400,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "lightbox-overlay",
+      "line": 469,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "lightbox-figure",
+      "line": 489,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "lightbox-img",
+      "line": 499,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "lightbox-caption",
+      "line": 500,
+      "file": "app/portfolio/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/Atmosphere.tsx",
+      "file": "components/Atmosphere.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/Boop.tsx",
+      "file": "components/Boop.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setNonce",
+      "line": 29,
+      "file": "components/Boop.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/Doodles.tsx",
+      "file": "components/Doodles.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "dz-moon-cut",
+      "line": 160,
+      "file": "components/Doodles.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/Footer.tsx",
+      "file": "components/Footer.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 19,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 30,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/portfolio",
+      "line": 35,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/about",
+      "line": 40,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://linkedin.com/in/ahmadzaky",
+      "line": 51,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://instagram.com/dzakyms_",
+      "line": 61,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://dribbble.com/ahmadzaky",
+      "line": 71,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/DzaKidz",
+      "line": 81,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/DzaKidz",
+      "line": 135,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://linkedin.com/in/ahmadzaky",
+      "line": 146,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "https://instagram.com/dzakyms_",
+      "line": 157,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleTheme",
+      "line": 103,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown if",
+      "line": 104,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "theme-toggle",
+      "line": 99,
+      "file": "components/Footer.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/Header.tsx",
+      "file": "components/Header.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 71,
+      "file": "components/Header.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/contact",
+      "line": 90,
+      "file": "components/Header.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/contact",
+      "line": 134,
+      "file": "components/Header.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setLang",
+      "line": 59,
+      "file": "components/Header.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setOpen",
+      "line": 100,
+      "file": "components/Header.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setOpen",
+      "line": 119,
+      "file": "components/Header.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setOpen",
+      "line": 137,
+      "file": "components/Header.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "navbar",
+      "line": 69,
+      "file": "components/Header.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "nav-toggle",
+      "line": 96,
+      "file": "components/Header.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "nav-mobile",
+      "line": 110,
+      "file": "components/Header.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/Mazseh.module.css",
+      "file": "components/Mazseh.module.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/Mazseh.tsx",
+      "file": "components/Mazseh.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/PageHero.tsx",
+      "file": "components/PageHero.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/Parallax.tsx",
+      "file": "components/Parallax.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ProjectCarousel.tsx",
+      "file": "components/ProjectCarousel.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onImageClick",
+      "line": 60,
+      "file": "components/ProjectCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError e.currentTarget.style.display",
+      "line": 69,
+      "file": "components/ProjectCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick scrollPrev",
+      "line": 82,
+      "file": "components/ProjectCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick scrollNext",
+      "line": 92,
+      "file": "components/ProjectCarousel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick emblaApi.scrollTo",
+      "line": 107,
+      "file": "components/ProjectCarousel.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/SceneDivider.tsx",
+      "file": "components/SceneDivider.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/SkySun.tsx",
+      "file": "components/SkySun.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerDown useCallback",
+      "line": 26,
+      "file": "components/SkySun.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerMove useCallback",
+      "line": 35,
+      "file": "components/SkySun.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerDown onPointerDown",
+      "line": 96,
+      "file": "components/SkySun.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerMove onPointerMove",
+      "line": 97,
+      "file": "components/SkySun.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerUp endDrag",
+      "line": 98,
+      "file": "components/SkySun.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPointerCancel endDrag",
+      "line": 99,
+      "file": "components/SkySun.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown if",
+      "line": 100,
+      "file": "components/SkySun.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/Tilt.tsx",
+      "file": "components/Tilt.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "lib/i18n.tsx",
+      "file": "lib/i18n.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "lib/projects.ts",
+      "file": "lib/projects.ts",
+      "line": 1
+    }
+  ]
+}

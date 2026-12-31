@@ -48,7 +48,7 @@ export function useTheme() {
   };
 
   const toggleTheme = () =>
-    setTheme(theme === "light" ? "dark" : "light");
+    setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 
   return { theme, setTheme, toggleTheme };
 }
