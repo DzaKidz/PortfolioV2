@@ -1,15 +1,13 @@
 "use client";
 
 import { GlassButton } from "@/components/liquid-glass/glass-button";
+import SelectedWork from "@/components/SelectedWork";
 import Image from "next/image";
 import Link from "next/link";
-import { PROJECTS, isVideoThumb } from "@/lib/projects";
 import { useLanguage } from "@/lib/i18n";
 
 import { useTheme } from "@/hooks/useTheme";
 import styles from "./home.module.css";
-
-const FEATURED = [PROJECTS[0], PROJECTS[1]];
 
 export default function Home() {
   const { t, lang } = useLanguage();
@@ -57,73 +55,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.works} id="selected-work" aria-labelledby="work-heading">
-        <div className="container">
-          <div className={styles.headRow}>
-            <h2 id="work-heading">{t.home.workA} <em>{t.home.workB}.</em></h2>
-            <Link href="/portfolio">{isEn ? "All projects" : "Semua karya"} ↗</Link>
-          </div>
-          <section className={styles.feature} aria-label="Mazseh">
-            <div>
-              <h3>Mazseh</h3>
-              <p>{isEn
-                ? "I built the rental site’s interface with the team. Visitors can go from the car on the homepage straight to the catalogue and check rental dates."
-                : "Saya ikut mengerjakan tampilan situs rental mobil ini. Dari foto mobil di beranda, pengunjung bisa langsung membuka katalog dan mengecek tanggal sewa."}</p>
-              <Link href="/portfolio/mazseh">{isEn ? "Read the case study" : "Baca cerita proyek"} ↗</Link>
-            </div>
-            <Link className={styles.preview} href="/portfolio/mazseh">
-
-                  <Image src="/images/mazseh.png" width={1280} height={710} loading="lazy" alt={isEn ? "Car rental website" : "Website rental mobil"} />
-                </Link>
-          </section>
-
-          <div className={styles.workGrid}>
-            {FEATURED.map((p) => (
-              <article
-                key={p.id}
-                className={styles.workCard}
-              >
-                <div className={styles.thumb}>
-                  {p.thumb === null ? (
-                    <div className={styles.thumbEmpty}>
-                      <span>{isEn ? p.categoryLabelEn : p.categoryLabel}</span>
-                      <strong>{p.title}</strong>
-                      <em>{isEn ? "Image coming soon" : "Gambar menyusul"}</em>
-                    </div>
-                  ) : isVideoThumb(p.thumb) ? (
-                    <video
-                      src={p.thumb}
-                      muted
-                      loop
-                      autoPlay
-                      playsInline
-                      preload="metadata"
-                      aria-label={p.title}
-                    />
-                  ) : (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.thumb} alt={p.title} loading="lazy" />
-                  )}
-                </div>
-                <div className={styles.workBody}>
-                  <div className={styles.workMeta}>
-                    <span>{isEn ? p.categoryLabelEn : p.categoryLabel}</span>
-                    <span>{p.year}</span>
-                  </div>
-                  <h3 className={styles.workTitle}>{p.title}</h3>
-                  <p className={styles.workDesc}>
-                    {isEn ? p.descEn : p.desc}
-                  </p>
-                  <Link href={`/portfolio#project-${p.id}`} className={styles.workLink}>
-                    {t.home.openCase}
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-
-        </div>
-      </section>
+      <SelectedWork />
 
       <section className={styles.practice} aria-labelledby="practice-heading">
         <div className="container">

@@ -144,7 +144,7 @@
 }
 .practice summary::-webkit-details-marker { display: none; }
 .practice p { padding-bottom: 28px; max-width: 48ch; }
-.band { background: #102d52; color: #f3f8ff; }
+.band { background: var(--clr-action); color: var(--clr-bg); }
 .band .bandTitle, .band .bandText, .band a { color: inherit; }
 .bandText { max-width: 46ch; }
 .bandGrid { grid-template-columns: 3fr 2fr; }

@@ -16,22 +16,22 @@
 :root {
   /* Colors */
   --clr-bg: #fff9ee;
-  --clr-surface: #e3edf9;
-  --clr-surface-2: #d2e4fa;
-  --clr-surface-3: #aecdf0;
-  --clr-primary: #142d50;
-  --clr-primary-lt: #24528d;
-  --clr-primary-dk: #0e2341;
-  --clr-accent: #154e99;
-  --clr-action: #9b351f;
-  --clr-accent-2: #aacff5;
+  --clr-surface: #FDF1E1;
+  --clr-surface-2: #F5E5C8;
+  --clr-surface-3: #EAD6AE;
+  --clr-primary: #2B2113;
+  --clr-primary-lt: #5C4A2E;
+  --clr-primary-dk: #1D1509;
+  --clr-accent: #EA580C;
+  --clr-action: #EA580C;
+  --clr-accent-2: #F5D7AE;
   --clr-teal: #0F766E;
   --clr-green: #15803D;
-  --clr-text: #112947;
-  --clr-text-muted: #384e68;
-  --clr-text-faint: #495d74;
-  --clr-border: rgb(22 63 110 / 16%);
-  --clr-border-hover: rgb(22 63 110 / 42%);
+  --clr-text: #262013;
+  --clr-text-muted: #5F5340;
+  --clr-text-faint: #8A7B62;
+  --clr-border: rgb(70 52 18 / 16%);
+  --clr-border-hover: rgb(70 52 18 / 42%);
   --clr-glass: rgb(255 255 255 / 57%);
   --clr-glass-hover: #FFFFFF;
   --clr-scrim: rgb(255 249 238 / 88%);
@@ -95,27 +95,27 @@
    Default (no attribute) is the warm paper system above.
    ============================================================ */
 [data-theme="dark"] {
-  --clr-bg: #0b1629;
-  --clr-surface: #11243e;
-  --clr-surface-2: #193453;
-  --clr-surface-3: #2b4c76;
-  --clr-primary: #f4f7ff;
-  --clr-primary-lt: #b2d8ff;
-  --clr-primary-dk: #dfefff;
-  --clr-accent: #96caff;
-  --clr-action: #ffb095;
-  --clr-accent-2: #4277af;
+  --clr-bg: #171108;
+  --clr-surface: #20180C;
+  --clr-surface-2: #2A2010;
+  --clr-surface-3: #3A2D18;
+  --clr-primary: #F5EFE1;
+  --clr-primary-lt: #DCCFAF;
+  --clr-primary-dk: #FAF5EA;
+  --clr-accent: #FF8C1A;
+  --clr-action: #FF8C1A;
+  --clr-accent-2: #E86A12;
   --clr-teal: #5EEAD4;
   --clr-green: #86EFAC;
-  --clr-text: #f5f8ff;
-  --clr-text-muted: #c2d5eb;
-  --clr-text-faint: #b3c8e1;
-  --clr-border: rgb(168 207 255 / 20%);
-  --clr-border-hover: rgb(168 207 255 / 55%);
-  --clr-glass: rgb(132 188 255 / 11%);
+  --clr-text: #F3EDDF;
+  --clr-text-muted: #C4B79C;
+  --clr-text-faint: #A3967C;
+  --clr-border: rgb(214 186 140 / 20%);
+  --clr-border-hover: rgb(214 186 140 / 55%);
+  --clr-glass: rgb(255 220 170 / 9%);
   --clr-glass-hover: rgba(255, 249, 241, 0.09);
-  --clr-scrim: rgb(11 22 41 / 88%);
-  --clr-scrim-strong: rgb(11 22 41 / 97%);
+  --clr-scrim: rgb(23 17 8 / 88%);
+  --clr-scrim-strong: rgb(23 17 8 / 97%);
 
   --grad-primary: linear-gradient(135deg, #FFF9F1, #FFF9F1);
   --grad-hero: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(244, 205, 68, 0.14), transparent);
@@ -356,8 +356,8 @@ body::before {
 }
 
 .quick-contact-icon--mail {
-  background: rgba(99, 102, 241, 0.12);
-  color: var(--clr-primary-lt);
+  background: rgba(234, 88, 12, 0.12);
+  color: var(--clr-accent);
   font-size: 1.4rem;
 }
 
@@ -857,7 +857,7 @@ body::before {
 .orb-3 {
   width: 150px;
   height: 150px;
-  background: rgba(34, 211, 238, 0.08);
+  background: rgba(234, 88, 12, 0.08);
   bottom: 15%;
   left: 20%;
   animation-delay: -5s;
@@ -1904,7 +1904,7 @@ body::before {
 }
 
 .theme-toggle-icons svg.icon-moon {
-  color: #a5b4fc;
+  color: #CBB88E;
 }
 
 .theme-toggle-thumb {
@@ -2285,7 +2285,7 @@ html:not([data-theme="dark"]) .theme-toggle-icons svg.icon-sun {
   height: 38vmax;
   right: -10vmax;
   top: 32vh;
-  background: radial-gradient(circle, rgba(160, 200, 240, 0.45), transparent 65%);
+  background: radial-gradient(circle, rgba(240, 138, 60, 0.4), transparent 65%);
   animation-duration: 64s;
   animation-delay: -22s;
 }
@@ -2594,8 +2594,8 @@ html:not([data-theme="dark"]) .theme-toggle-icons svg.icon-sun {
 
 
 :root {
-  --glass-rim: inset 0 1px 1px rgb(255 255 255 / 85%), inset 0 -1px 2px rgb(25 45 65 / 10%);
-  --glass-shadow: 0 8px 28px rgb(15 34 58 / 10%);
+  --glass-rim: inset 0 1px 1px rgb(255 255 255 / 85%), inset 0 -1px 2px rgb(70 52 18 / 10%);
+  --glass-shadow: 0 8px 28px rgb(70 52 18 / 10%);
 }
 .navbar .nav-link, .navbar .nav-cta {
   font-family: var(--font-sans);
@@ -2670,7 +2670,7 @@ html:not([data-theme="dark"]) .theme-toggle-icons svg.icon-sun {
 :root {
   --editorial-space: clamp(54px, 7vw, 106px);
   --display-size: clamp(3.4rem, 7.5vw, 7.5rem);
-  --glass-shadow: 0 6px 24px -9px rgb(22 53 92 / 21%);
+  --glass-shadow: 0 6px 24px -9px rgb(70 52 18 / 21%);
 }
 body { color: var(--clr-text); background: var(--clr-bg); }
 body::before { display: none; }
